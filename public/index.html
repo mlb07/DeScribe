@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DeScribe">
+  <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1212" media="(prefers-color-scheme: dark)">
+  <title>DeScribe</title>
+  <link rel="icon" href="brand/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Shown only when a passcode is needed. -->
+  <form id="lock" class="lock" hidden>
+    <div class="hero">
+      <img class="hero-logo" src="brand/logo.svg" alt="" width="132" height="132">
+      <h1 class="hero-name"><picture><source srcset="brand/name-dark.png" media="(prefers-color-scheme: dark)"><img class="name" src="brand/name-light.png" alt="DeScribe" width="545" height="152"></picture></h1>
+      <p class="hero-title">Snap the notes. Get it in <span class="accent">Word.</span></p>
+    </div>
+    <label for="passcode">Enter your passcode</label>
+    <input id="passcode" type="password" autocomplete="off" required>
+    <p id="lock-message" class="error" role="alert"></p>
+    <button class="primary" type="submit">Continue</button>
+  </form>
+
+  <!-- Shown if the Mac can't be reached when the app opens. -->
+  <div id="offline" class="lock" hidden>
+    <img class="lock-logo" src="brand/logo.svg" alt="" width="56" height="56">
+    <h1>Can't reach your Mac</h1>
+    <p>Check that the app is running on your Mac and that your phone is on the same Wi-Fi.</p>
+    <button id="try-again" class="primary" type="button">Try again</button>
+  </div>
+
+  <main id="main" hidden>
+    <header>
+      <h1><button id="menu-button" class="menu-button" type="button" aria-label="DeScribe menu: lists and archive" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span><img class="header-logo" src="brand/logo.svg" alt="" width="24" height="24"><picture><source srcset="brand/name-dark.png" media="(prefers-color-scheme: dark)"><img class="name" src="brand/name-light.png" alt="" width="545" height="152"></picture></button></h1>
+      <div class="document-row">
+        <label class="visually-hidden" for="document-picker">Document</label>
+        <select id="document-picker"></select>
+        <button id="new-document" class="owner-only" type="button">New</button>
+      </div>
+    </header>
+
+    <aside id="pair-panel" class="pair-panel" aria-label="Connect a phone">
+      <div class="pair-head">
+        <h2 id="pair-title">Use your phone</h2>
+        <button id="pair-close" class="pair-close" type="button" aria-label="Hide the QR code">✕</button>
+      </div>
+      <p id="pair-about">Scan this with your phone's camera. It opens this list on your phone, and both screens show every change live.</p>
+      <div id="pair-code" class="pair-code"></div>
+      <p id="pair-status" class="pair-small"></p>
+      <p class="pair-small">Or type this on your phone: <span id="pair-link" class="pair-link"></span></p>
+      <button id="pair-reset" type="button">Reset link</button>
+    </aside>
+
+    <p id="practice-banner" class="banner" hidden></p>
+    <p id="waiting-banner" class="banner" role="status" hidden></p>
+    <p id="notice" class="banner notice" role="alert" hidden></p>
+    <div id="picked-bar" class="banner picked-bar" role="status" hidden>
+      <span id="picked-text"></span>
+      <button id="clear-picked" type="button" aria-label="Stop adding under this line; add new photos at the end">✕</button>
+    </div>
+
+    <div id="progress" class="progress" role="status" hidden>
+      <span id="progress-text"></span>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+    <ul id="tray" class="tray" aria-label="Photos being added"></ul>
+
+    <p class="hint">Tap a line to fix it. Tap a dot to add or remove a bullet. Tap a yellow word once it's right.</p>
+    <article id="paper" class="paper" aria-label="Document"></article>
+
+    <button id="done-editing" class="done-editing primary" type="button">Done</button>
+
+    <div id="drop-zone" class="drop-zone" hidden><p>Drop photos or PDFs to add them</p></div>
+
+    <div id="menu-backdrop" class="menu-backdrop" hidden></div>
+    <aside id="menu" class="menu" aria-label="Lists and archive" hidden>
+      <div class="menu-head">
+        <h2><img class="header-logo" src="brand/logo.svg" alt="" width="24" height="24"><picture><source srcset="brand/name-dark.png" media="(prefers-color-scheme: dark)"><img class="name" src="brand/name-light.png" alt="DeScribe" width="545" height="152"></picture></h2>
+        <button id="close-menu" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <p id="menu-message" class="menu-message" role="status"></p>
+      <h3>Projects &amp; lists</h3>
+      <ul id="menu-lists" class="menu-list"></ul>
+      <button id="menu-new-project" class="menu-new owner-only mac-only" type="button">+ New project</button>
+      <button id="menu-new" class="menu-new owner-only" type="button">+ New list</button>
+      <button id="menu-pair" class="menu-new owner-only" type="button">Connect another phone (QR code)</button>
+      <p class="menu-note person-only">Only you see the lists you make here, unless you share one with its QR code. They are saved on the Mac DeScribe runs on, and whoever uses that Mac can see them.</p>
+      <p class="menu-note guest-only">You were let in by a QR code, so you see only what it opens.</p>
+      <h3 class="owner-only mac-only">Archive</h3>
+      <p class="menu-note owner-only mac-only">Deleted lists are kept here, in the DeScribe/Archive folder in your OneDrive.</p>
+      <ul id="menu-archive" class="menu-list owner-only mac-only"></ul>
+    </aside>
+
+    <div id="word-menu" class="word-menu" role="menu" aria-label="Word" hidden>
+      <button id="word-app" type="button" role="menuitem">Open in the Word app</button>
+      <button id="word-web" type="button" role="menuitem">Open in Word on the web</button>
+      <button id="word-download" type="button" role="menuitem">Download a copy</button>
+      <p class="word-note">It's the same file in your OneDrive, so changes show up here too. While it's open in Word on this Mac, new photos wait until you close it.</p>
+    </div>
+
+    <nav class="bar">
+      <button id="choose" type="button">Upload</button>
+      <button id="snap" class="primary snap" type="button">Snap</button>
+      <button id="word" type="button">Word</button>
+    </nav>
+  </main>
+
+  <!-- One small box for passwords and names: new list or project, set a password, unlock. -->
+  <dialog id="ask" class="ask">
+    <form id="ask-form" method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-about" class="ask-about"></p>
+      <label id="ask-name-label" for="ask-name">Name</label>
+      <input id="ask-name" type="text" autocomplete="off" maxlength="120">
+      <label id="ask-password-label" for="ask-password">Password</label>
+      <input id="ask-password" type="password" autocomplete="new-password" maxlength="200">
+      <p id="ask-hint" class="ask-hint"></p>
+      <p id="ask-message" class="error" role="alert"></p>
+      <div class="ask-buttons">
+        <button id="ask-cancel" type="button" value="cancel">Cancel</button>
+        <button id="ask-extra" type="button" hidden></button>
+        <button id="ask-ok" class="primary" type="submit" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="library" type="file" accept="image/*,application/pdf,.pdf" multiple hidden>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
