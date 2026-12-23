@@ -210,8 +210,8 @@ still scrolls.
 - `crew-words.txt`: your crew's words and abbreviations, one per line.
 - `crew-info.txt`: a sentence or two about your team.
 
-To start, copy `crew-words.example.txt` to `crew-words.txt` and `crew-info.example.txt` to
-`crew-info.txt`, then put in your own. Your copies stay on your Mac (they aren't uploaded to
+To start, copy `crew-words.example.txt` and `crew-info.example.txt` from the `examples` folder into
+the main folder, name them `crew-words.txt` and `crew-info.txt`, then put in your own. Your copies stay on your Mac (they aren't uploaded to
 GitHub). Without them the app still works; the AI just has less to go on.
 
 Changes apply to the next photo, with no restart.

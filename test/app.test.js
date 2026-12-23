@@ -186,8 +186,8 @@ test('changes need the app label, and private files stay private', async () => {
   const { base, call } = await startApp({ reader: { read: async () => noteSaying('x') } });
   assert.equal((await fetch(`${base}/api/documents`, { method: 'POST', body: '{}' })).status, 403);
   assert.equal((await fetch(`${base}/`)).status, 200);
-  assert.equal((await fetch(`${base}/../server.js`)).status, 404);
-  assert.equal((await fetch(`${base}/..%2f..%2fserver.js`)).status, 404);
+  assert.equal((await fetch(`${base}/../lib/server.js`)).status, 404);
+  assert.equal((await fetch(`${base}/..%2flib%2fserver.js`)).status, 404);
   assert.equal((await call('/api/documents/not-a-real-id')).status, 404);
 });
 
