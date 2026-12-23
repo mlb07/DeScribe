@@ -9,8 +9,6 @@
 
 ![DeScribe on a laptop: typed-up notes with two unsure words in yellow, and a QR code for sharing](docs/images/describe.png)
 
-*Every note in this picture is made up.*
-
 ## Why I built it
 
 During a consulting internship, I was the one typing up the handwritten notes from workshops: thousands of
