@@ -53,14 +53,14 @@ The work went from retyping everything to checking the few words the AI wasn't s
 ```mermaid
 flowchart LR
     A["Photo or PDF<br>(phone or laptop)"] --> B["DeScribe<br>(runs on a Mac)"]
-    B --> C["Claude reads<br>the handwriting"]
+    B --> C["AI reads<br>the handwriting"]
     C --> D["Unsure words<br>marked in yellow"]
     D --> E["Added to the<br>Word file"]
     E --> F["OneDrive syncs it"]
     D --> G["Every screen<br>updates live"]
 ```
 
-The server is plain Node.js and the app is plain JavaScript, with no web framework. It uses the Claude API to
+The server is plain Node.js and the app is plain JavaScript, with no web framework. It uses AI to
 read handwriting, and three small libraries to edit Word files, split PDFs and check the AI's answers.
 
 ## Try it
@@ -99,7 +99,7 @@ use a stand-in for the AI, so they cost nothing to run.
 
 ## Good to know
 
-- Photos are sent to Anthropic's Claude API to be read, so get permission before using it on confidential notes.
+- Photos are sent to the AI service your key belongs to, so get permission before using it on confidential notes.
 - Everyone's Word files are saved on the Mac that runs DeScribe, so whoever uses that Mac can see them all.
 - It's made for a trusted Wi-Fi network: anyone on it can add photos, which uses your API credit. You can set an
   optional passcode. Don't put it on the open internet as it is.
